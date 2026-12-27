@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>二十四节气农旅大冒险 · 规则说明小册子</title>
+<style>
+:root{
+  --teal:#2F7D6E; --teal-dark:#1C5249; --cream:#F7F2E6; --warm:#EFE6D2;
+  --gold:#D9A441; --wood:#8A5A33; --ink:#3A2C21; --muted:#6E5D4E; --line:#D8CDB6;
+  --white:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E7DFD0;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);
+  -webkit-font-smoothing:antialiased;padding:28px 12px 56px}
+.toolbar{max-width:840px;margin:0 auto 22px;display:flex;align-items:center;justify-content:space-between;
+  background:var(--teal-dark);color:var(--cream);padding:12px 18px;border-radius:10px;font-size:13px}
+.toolbar strong{font-size:15px;color:var(--gold)}
+.toolbar button{background:var(--cream);color:var(--teal-dark);border:0;border-radius:6px;
+  padding:7px 14px;font:inherit;font-weight:bold;cursor:pointer}
+.book{display:flex;flex-direction:column;align-items:center;gap:26px}
+.page{width:148mm;height:210mm;background:var(--cream);position:relative;overflow:hidden;
+  box-shadow:0 10px 28px rgba(58,44,33,.18);display:flex;flex-direction:column;
+  padding:16mm 14mm 14mm}
+/* 顶部四色装饰条 */
+.page::before{content:"";position:absolute;top:0;left:0;right:0;height:3mm;
+  background:linear-gradient(90deg,var(--teal) 0 25%,var(--gold) 25% 50%,var(--wood) 50% 75%,var(--teal-dark) 75% 100%)}
+/* 封面与封底 */
+.cover{padding:0;background:var(--teal-dark)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .veil{position:absolute;inset:0;background:rgba(20,58,52,.72)}
+.cover .inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;
+  justify-content:flex-end;padding:18mm 14mm 20mm;gap:6mm;color:var(--white)}
+.cover .kicker{display:inline-block;align-self:flex-start;background:var(--gold);color:var(--teal-dark);
+  font-size:9pt;font-weight:bold;padding:2mm 4mm;border-radius:4px;letter-spacing:.08em}
+.cover h1{font-size:24pt;line-height:1.28;letter-spacing:.02em}
+.cover .sub{font-size:13pt;color:#F7E7C4;font-weight:bold}
+.cover .rule{width:22mm;height:1mm;background:var(--gold)}
+.cover .meta{font-size:9.5pt;line-height:1.7;color:var(--cream)}
+.back{background:var(--teal-dark);color:var(--white);justify-content:center;align-items:flex-start;
+  padding:16mm 14mm;gap:6mm}
+.back h2{font-size:25pt;line-height:1.35}
+.back .gold{color:var(--gold);font-size:11pt;font-weight:bold;letter-spacing:.12em}
+.back p{font-size:10.5pt;line-height:1.8;color:var(--cream)}
+.back img{width:100%;height:48mm;object-fit:cover;border-radius:6px;margin-top:2mm}
+/* 内页通用 */
+.eyebrow{font-size:8pt;color:var(--muted);letter-spacing:.04em;display:flex;justify-content:space-between}
+.eyebrow .tag{color:var(--teal);font-weight:bold}
+h2{font-size:19pt;line-height:1.3;color:var(--teal-dark);margin-top:3mm;padding-bottom:3mm;
+  border-bottom:1px solid var(--line)}
+h3{font-size:11pt;color:var(--teal);margin-top:3.5mm;line-height:1.4}
+p,li{font-size:9.8pt;line-height:1.6}
+p{margin-top:2mm}
+.body{flex:1;margin-top:3.5mm}
+ul{list-style:none;margin-top:1.8mm}
+li{position:relative;padding-left:5mm;margin-top:1.2mm}
+li::before{content:"";position:absolute;left:0;top:2.5mm;width:2mm;height:2mm;border-radius:50%;background:var(--gold)}
+.foot{position:absolute;left:14mm;right:14mm;bottom:8mm;display:flex;justify-content:space-between;
+  font-size:8pt;color:var(--muted);border-top:1px solid var(--line);padding-top:2mm}
+.foot .pn{font-weight:bold;color:var(--teal)}
+/* 功能组件 */
+.card{background:var(--warm);border:1px solid var(--line);border-radius:6px;padding:3mm 3.8mm;margin-top:3mm}
+.card.tint{background:#E7F0EB;border-color:#B9D4C9}
+.card.gold{background:#FBF2DF;border-color:#E6CFA0}
+.lead{font-size:10.5pt;font-weight:bold;color:var(--teal-dark);line-height:1.45}
+.numrow{display:flex;gap:3mm;margin-top:3.5mm}
+.numbox{flex:1;background:var(--warm);border-top:3px solid var(--teal);border-radius:4px;padding:3mm 2.5mm;text-align:center}
+.numbox .n{font-size:21pt;font-weight:bold;color:var(--teal);line-height:1.1}
+.numbox .t{font-size:8.2pt;color:var(--ink);margin-top:1mm;line-height:1.35}
+.step{display:flex;gap:3mm;align-items:flex-start;margin-top:2.1mm}
+.step .s{flex:0 0 9mm;height:9mm;border-radius:50%;background:var(--teal);color:var(--white);
+  font-size:12pt;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.step .c{flex:1}
+.step .c b{font-size:11pt;color:var(--teal-dark)}
+.step .c p{margin-top:1mm}
+.badge{display:inline-block;border-radius:4px;padding:.6mm 2mm;font-size:8pt;font-weight:bold;
+  background:var(--gold);color:#FFFFFF}
+.badge.wood{background:var(--wood)}
+.badge.teal{background:var(--teal)}
+figure{margin-top:3mm}
+figure img{width:100%;height:32mm;object-fit:contain;display:block;background:var(--warm);border:1px solid var(--line);border-radius:6px}
+figcaption{font-size:7.8pt;color:var(--muted);margin-top:1mm;text-align:left}
+table{width:100%;border-collapse:collapse;margin-top:2.5mm;font-size:8.6pt}
+th,td{padding:1.4mm 2mm;text-align:left;border-bottom:1px solid var(--line);line-height:1.4}
+th{background:var(--teal);color:var(--white);font-weight:bold;font-size:8.4pt}
+tr:nth-child(even) td{background:#F2EADA}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;margin-top:3mm}
+.kv{background:var(--warm);border:1px solid var(--line);border-radius:5px;padding:2.8mm}
+.kv b{font-size:9.5pt;color:var(--teal-dark);display:block;margin-bottom:1mm}
+.kv span{font-size:9pt;line-height:1.55;display:block}
+.note{background:#FBF2DF;border-left:3px solid var(--gold);padding:2.2mm 3mm;margin-top:2.8mm;font-size:8.8pt;line-height:1.55}
+.tocrow{display:flex;align-items:baseline;gap:3mm;padding:2.2mm 0;border-bottom:1px solid var(--line)}
+.tocrow .no{width:10mm;font-size:13pt;font-weight:bold;color:var(--teal)}
+.tocrow .tt{flex:1;font-size:10.5pt;font-weight:bold}
+.tocrow .pg{font-size:9pt;color:var(--muted)}
+.icon{width:9mm;height:9mm;flex:0 0 9mm}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm;margin-top:4mm}
+.mini{background:var(--warm);border:1px solid var(--line);border-radius:6px;padding:3.5mm 3mm;text-align:center}
+.mini .icon{margin:0 auto 2mm;display:block}
+.mini b{display:block;font-size:9.5pt;color:var(--teal-dark)}
+.mini span{display:block;font-size:8.2pt;line-height:1.45;margin-top:1mm;color:var(--muted)}
+@media screen and (max-width:600px){
+  body{padding:12px 6px 32px}
+  .toolbar{max-width:none;flex-wrap:wrap;gap:8px;font-size:11px;padding:10px 12px}
+  .toolbar span{flex:1;min-width:0;line-height:1.4;overflow-wrap:anywhere}
+  .toolbar strong{font-size:12.5px}
+  .toolbar button{padding:6px 10px;font-size:12px;white-space:nowrap}
+  .book{gap:14px}
+  .page{zoom:var(--fit,0.62)}
+}
+@media print{
+  body{background:#fff;padding:0}
+  .toolbar{display:none}
+  .book{gap:0}
+  .page{margin:0;box-shadow:none;break-after:page;page-break-after:always}
+  .page:last-child{break-after:auto;page-break-after:auto}
+  @page{size:A5 portrait;margin:0}
+}
+</style>
+<script>
+(function(){
+  function fit(){
+    var w=window.innerWidth;
+    var s=w<600?Math.max(0.5,Math.min(1,(w-16)/560)):1;
+    document.documentElement.style.setProperty('--fit',String(s));
+  }
+  fit();
+  window.addEventListener('resize',fit);
+})();
+</script>
+</head>
+<body>
+<div class="toolbar">
+  <span><strong>二十四节气农旅大冒险</strong> · 规则说明小册子（A5 · 16 页 · 支持直接打印）</span>
+  <button onclick="window.print()">打印 / 存为 PDF</button>
+</div>
+<div class="book">
+
+<!-- ============ P1 封面 ============ -->
+<section class="page cover">
+  <img src="cover_openbox.jpg" alt="整体开盒主视觉">
+  <div class="veil"></div>
+  <div class="inner">
+    <span class="kicker">规则说明小册子 · 7–10 岁</span>
+    <h1>二十四节气<br>农旅大冒险</h1>
+    <div class="rule"></div>
+    <div class="sub">华北冬小麦 · 一圈 = 一年</div>
+    <div class="meta">无屏幕实体桌游 · 亲子共玩<br>95 格棋盘 ｜ 60 张像素卷轴卡 ｜ 3 类功能格<br>从立春走到除夕，玩着懂农事，笑着学文化</div>
+  </div>
+</section>
+
+<!-- ============ P2 速览 ============ -->
+<section class="page">
+  <div class="eyebrow"><span>使用导读</span><span class="tag">10 分钟学会</span></div>
+  <h2>先看这三件事，就能开局</h2>
+  <div class="body">
+    <p>这本小册子写给第一次打开游戏的孩子与家长。它只讲一件事：<b>轮到我时，我该做什么</b>。先记住下面三个数字，再翻到第三章看具体流程。</p>
+    <div class="numrow">
+      <div class="numbox"><div class="n">3</div><div class="t">每人起始<br>麦穗粮币</div></div>
+      <div class="numbox"><div class="n">1–6</div><div class="t">掷骰前进<br>格数</div></div>
+      <div class="numbox"><div class="n">3</div><div class="t">落脚格类型<br>农事／天时／节日</div></div>
+    </div>
+    <h3>一句话规则</h3>
+    <div class="card tint"><div class="lead">掷骰走 1–6 格 → 看格子是哪种 → 按格结算粮食 → 换人；走到第 095 格「除夕」，粮食最多者获胜。</div></div>
+    <h3>怎么读这本小册子</h3>
+    <ul>
+      <li><b>第一次玩</b>：读第一至第三章，再看第七章「简明示例」，即可直接开局。</li>
+      <li><b>遇到争议</b>：翻第四至第六章核对三类格、卡牌与年终结算。</li>
+      <li><b>需要确认边界</b>：读第八章「注意事项与常见问题」。</li>
+      <li><b>教师或设计者</b>：附录含二十四节气速查表，便于带队与核对。</li>
+    </ul>
+    <div class="note">约定：文中「粮币」即棋盘与卡面中的「粮食」，全游戏只有这一种资源；「★抽卡」「★合作」与棋盘格子上的星标一一对应。</div>
+  </div>
+  <div class="foot"><span>使用导读 · 10 分钟学会</span><span class="pn">02</span></div>
+</section>
+
+<!-- ============ P3 目录 ============ -->
+<section class="page">
+  <div class="eyebrow"><span>目录</span><span class="tag">CONTENTS</span></div>
+  <h2>目录</h2>
+  <div class="body" style="margin-top:5mm">
+    <div class="tocrow"><span class="no">01</span><span class="tt">适用范围与游戏定位</span><span class="pg">04</span></div>
+    <div class="tocrow"><span class="no">02</span><span class="tt">组件清单与开局准备</span><span class="pg">05</span></div>
+    <div class="tocrow"><span class="no">03</span><span class="tt">回合流程与格子识别</span><span class="pg">06–07</span></div>
+    <div class="tocrow"><span class="no">04</span><span class="tt">三类格子的执行方式</span><span class="pg">08–10</span></div>
+    <div class="tocrow"><span class="no">05</span><span class="tt">卡牌系统与柔性补偿</span><span class="pg">11</span></div>
+    <div class="tocrow"><span class="no">06</span><span class="tt">年终结算与胜负判定</span><span class="pg">12</span></div>
+    <div class="tocrow"><span class="no">07</span><span class="tt">简明示例：三回合计账</span><span class="pg">13</span></div>
+    <div class="tocrow"><span class="no">08</span><span class="tt">注意事项与常见问题</span><span class="pg">14</span></div>
+    <div class="tocrow"><span class="no">附 A</span><span class="tt">二十四节气速查表</span><span class="pg">15</span></div>
+  </div>
+  <div class="foot"><span>目录</span><span class="pn">03</span></div>
+</section>
+
+<!-- ============ P4 第一章 ============ -->
+<section class="page">
+  <div class="eyebrow"><span>第一章</span><span class="tag">适用范围</span></div>
+  <h2>适用范围与游戏定位</h2>
+  <div class="body">
+    <h3>1.1 这本书适用于谁</h3>
+    <ul>
+      <li><b>适龄</b>：7–10 岁儿童，建议与家长或同伴一起玩；低龄儿童由成人陪同读卡。</li>
+      <li><b>形式</b>：无屏幕实体桌游，无需联网、无需扫码即可完整游玩。</li>
+      <li><b>主题</b>：华北地区冬小麦的一整年农事周期，从备播、越冬到麦收归仓。</li>
+      <li><b>核心隐喻</b>：走完棋盘一圈 = 过完一年，立春起，除夕止。</li>
+    </ul>
+    <h3>1.2 内容边界（不可扩展）</h3>
+    <div class="card">
+      <ul>
+        <li>农事任务<b>只围绕华北冬小麦</b>，不出现其他作物、其他地区或额外系统。</li>
+        <li>传统节日民俗与七十二候物候作为文化背景与农事提示保留，不构成作物扩展。</li>
+        <li>棋盘恒为 95 格，三类格功能与行走路径结构固定，不自行增删格子或自制新规则。</li>
+      </ul>
+    </div>
+    <h3>1.3 玩家在玩什么</h3>
+    <p>玩家扮演小农人，轮流沿 95 格棋盘前进，在农事、天时与节日中做决定、看后果、读农谚，用唯一的「粮食」资源体会节气与农事的因果关系。</p>
+    <div class="note">设计目标：让孩子在「做决定 → 看后果 → 读农谚」的循环里，把节气从会背的标签变成亲自经历过的一年。</div>
+  </div>
+  <div class="foot"><span>01 适用范围与游戏定位</span><span class="pn">04</span></div>
+</section>
+
+<!-- ============ P5 第二章 ============ -->
+<section class="page">
+  <div class="eyebrow"><span>第二章</span><span class="tag">开局准备</span></div>
+  <h2>组件清单与开局准备</h2>
+  <div class="body">
+    <h3>2.1 清点组件</h3>
+    <table>
+      <tr><th>组件</th><th>数量</th><th>用途</th></tr>
+      <tr><td>95 格棋盘</td><td>1 张</td><td>立春起、除夕止，一圈一年</td></tr>
+      <tr><td>像素卷轴平卡</td><td>60 张</td><td>奖励 30 张＋惩罚 30 张，仅天时格抽</td></tr>
+      <tr><td>榉木小农人棋子</td><td>4 枚</td><td>代表玩家沿路径前进</td></tr>
+      <tr><td>麦穗浮雕粮币</td><td>30 枚</td><td>唯一资源「粮食」的实体计数</td></tr>
+      <tr><td>六面木质节气骰</td><td>1 颗</td><td>每回合决定前进 1–6 格</td></tr>
+      <tr><td>补偿券 / 天地气运条</td><td>各 1 套</td><td>柔性挫折凭证与全桌共同收成记录</td></tr>
+    </table>
+    <h3>2.2 三步摆好桌面</h3>
+    <ul>
+      <li><b>① 摊开棋盘</b>：按格号 001–095 顺序摆正，确认奖励牌区与惩罚牌区分别位于棋盘两侧。</li>
+      <li><b>② 分牌、发粮与定序</b>：奖励 30 张、惩罚 30 张各自洗匀，正面朝下放回牌区；<b>每人先拿 3 枚粮币</b>，小农人放在起点「立春」；按顺时针约定先后手，补偿券与天地气运条摆在所有人都能看到的位置。</li>
+    </ul>
+    <figure><img src="parts_flat.jpg" alt="全部组件平铺图"><figcaption>组件实拍：棋盘、像素卷轴平卡、小农人棋子、麦穗粮币与木质节气骰</figcaption></figure>
+  </div>
+  <div class="foot"><span>02 组件清单与开局准备</span><span class="pn">05</span></div>
+</section>
+
+<!-- ============ P6 第三章 ============ -->
+<section class="page">
+  <div class="eyebrow"><span>第三章</span><span class="tag">回合流程</span></div>
+  <h2>一个回合怎么走</h2>
+  <div class="body">
+    <p>玩家依次进行回合。每个回合只做四件事，结算完成后立刻换人，不重复行动。</p>
+    <div class="step"><div class="s">1</div><div class="c"><b>掷骰</b><p>掷六面木质节气骰，得到 <b>1–6</b> 的步数。</p></div></div>
+    <div class="step"><div class="s">2</div><div class="c"><b>走格</b><p>沿棋盘路径向前移动相应格数，停稳后不得反悔。</p></div></div>
+    <div class="step"><div class="s">3</div><div class="c"><b>看格结算</b><p>看落脚格有没有星标：无星标做农活；<span class="badge">★抽卡</span> 抽一张卡；<span class="badge wood">★合作</span> 全桌协作。</p></div></div>
+    <div class="step"><div class="s">4</div><div class="c"><b>换人</b><p>粮食变动与补偿券记录完毕后，回合交给下一位小农人。</p></div></div>
+    <div class="card tint" style="margin-top:5mm">
+      <div class="lead">举例：掷出 4 点</div>
+      <p style="margin-top:2mm">从「立春」起点向前走 4 格，停在第 004 格。该格无星标，是农事格：投 1 枚粮币耕地、收 2 枚粮币，净赚 1 枚，再读格上的一句农谚或物候小字，然后把骰子交给下一位。</p>
+    </div>
+    <figure><img src="pieces_dice.jpg" alt="小农人、粮币与木质节气骰"><figcaption>每回合使用的三件道具：小农人棋子、麦穗粮币、六面木质节气骰</figcaption></figure>
+  </div>
+  <div class="foot"><span>03 回合流程与格子识别</span><span class="pn">06</span></div>
+</section>
+
+<!-- ============ P7 三类格识别 ============ -->
+<section class="page">
+  <div class="eyebrow"><span>第三章 · 续</span><span class="tag">入口唯一性</span></div>
+  <h2>先看星标，再决定做什么</h2>
+  <div class="body">
+    <p>全棋盘只有三类格子。<b>星标决定入口</b>：只有带「★抽卡」的格子能抽卡，只有带「★合作」的格子能发起全桌合作，其余格子只做农活。</p>
+    <div class="grid3">
+      <div class="mini">
+        <svg class="icon" viewBox="0 0 32 32" fill="none" stroke="#2F7D6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27V14"/><path d="M16 18c-5 0-8-3-8-8 5 0 8 3 8 8Z"/><path d="M16 15c5 0 8-3 8-8-5 0-8 3-8 8Z"/><path d="M9 27h14"/></svg>
+        <b>无星标<br>农事格 · 72</b>
+        <span>做华北冬小麦农活<br>投入 1 粮 → 收获 2 粮<br>读一句农谚</span>
+      </div>
+      <div class="mini">
+        <svg class="icon" viewBox="0 0 32 32" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="14" height="20" rx="2"/><path d="M10 10h6M10 14h6M10 18h4"/><path d="m24 10 1.4 2.9 3.2.5-2.3 2.2.5 3.2-2.8-1.5-2.8 1.5.5-3.2-2.3-2.2 3.2-.5L24 10Z" fill="#D9A441" stroke="none"/></svg>
+        <b><span class="badge">★抽卡</span><br>天时格 · 12</b>
+        <span>全盘唯一抽卡入口<br>抽 1 张奖惩卡<br>按卡面结算粮食</span>
+      </div>
+      <div class="mini">
+        <svg class="icon" viewBox="0 0 32 32" fill="none" stroke="#8A5A33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="3"/><circle cx="22" cy="12" r="2.5"/><path d="M5 25c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M18 25c0-2.8 1.8-4.8 4-4.8s4 2 4 4.8"/><path d="m24 4 1 2.2 2.4.3-1.8 1.7.5 2.4-2.1-1.1-2.1 1.1.5-2.4-1.8-1.7 2.4-.3L24 4Z" fill="#8A5A33" stroke="none"/></svg>
+        <b><span class="badge wood">★合作</span><br>节日格 · 11</b>
+        <span>全盘唯一合作入口<br>全桌一起完成挑战<br>成功每人 +2 粮</span>
+      </div>
+    </div>
+    <div class="card" style="margin-top:5mm">
+      <div class="lead">为什么要分三类入口？</div>
+      <p style="margin-top:2mm">规则负担被压到三种动作上：做农活、抽一张卡、一起完成一次挑战。孩子不需要记忆「哪个格子也能抽卡」，也不会把节日合作误当成抽卡。</p>
+    </div>
+    <div class="note">牌堆区（奖励牌区、惩罚牌区）只是卡牌存放位置，本身不触发任何效果；抽卡动作只能由天时格触发。</div>
+  </div>
+  <div class="foot"><span>03 回合流程与格子识别</span><span class="pn">07</span></div>
+</section>
+
+<!-- ============ P8 农事格 ============ -->
+<section class="page">
+  <div class="eyebrow"><span>第四章 · 1/3</span><span class="tag">72 格 · 无星标</span></div>
+  <h2>农事格：投 1 收 2，净赚 1 粮</h2>
+  <div class="body">
+    <h3>4.1 执行方式</h3>
+    <ul>
+      <li>踩中无星标的农事格，<b>先投入 1 枚粮币</b>（耕地、播种、浇水等农活投入），<b>再收获 2 枚粮币</b>。</li>
+      <li>净收益为 <b>+1 枚粮币</b>；若手里暂时不足 1 枚，可由同桌伙伴借给或先记账，不中断游戏。</li>
+      <li>结算后朗读格内文字：大字是华北冬小麦的阶段农事，小字是该节气的七十二候物候提示。</li>
+    </ul>
+    <h3>4.2 三格同事件</h3>
+    <div class="card tint"><div class="lead">24 个节气 × 连续 3 格 = 72 格农事格</div>
+      <p style="margin-top:2mm">同一个节气占连续三格，踩中其中任意一格，都触发同一件农活。这样既保留节气时序，又降低孩子因差一两格而错过知识点的概率。</p></div>
+    <div class="note">注意：农事格的「投 1」是正常生产投入（投 1 → 收 2 → 净 +1），与惩罚无关；它和第五章「粮仓不倒扣」的柔性挫折规则并不冲突。</div>
+    <figure><img src="board_map.png" alt="95 格主地图"><figcaption>主地图：格号 001–095 连续排列，每节气占连续三格</figcaption></figure>
+  </div>
+  <div class="foot"><span>04 三类格子的执行方式</span><span class="pn">08</span></div>
+</section>
+
+<!-- ============ P9 天时格 ============ -->
+<section class="page">
+  <div class="eyebrow"><span>第四章 · 2/3</span><span class="tag">12 格 · ★抽卡</span></div>
+  <h2>天时格：全盘唯一抽卡入口</h2>
+  <div class="body">
+    <h3>4.4 执行方式</h3>
+    <ul>
+      <li>踩中标有 <span class="badge">★抽卡</span> 的天时格，从卡堆<b>抽取 1 张奖惩卡</b>，按卡面文字立即执行。</li>
+      <li>奖励卡增加粮食；惩罚卡只影响「本次收成或行动」，<b>粮仓里已有的粮食永不倒扣</b>。</li>
+      <li>抽过的卡按卡面标注处理，不重复放回到本局牌堆顶，避免连续抽到同一张。</li>
+    </ul>
+    <h3>4.5 天时事件的五类主题</h3>
+    <div class="grid2">
+      <div class="kv"><b>冻灾 · 虫灾</b><span>倒春寒、蚜虫为害等，多带来「本次少收」与补偿券。</span></div>
+      <div class="kv"><b>水灾 · 旱灾</b><span>连阴雨、干热风等，可能歇一回合、后退一格或本次少收。</span></div>
+    </div>
+    <div class="kv" style="margin-top:3mm"><b>丰收</b><span>风调雨顺、甘霖适时、瑞雪兆丰等，直接增加粮食。</span></div>
+    <h3>4.6 唯一入口原则</h3>
+    <div class="card gold"><div class="lead">只有 12 个天时格可以抽卡</div>
+      <p style="margin-top:2mm">农事格不抽卡，节日格不抽卡，牌堆区自己也不触发抽卡。60 张像素卷轴卡全部通过这 12 个入口进入对局。</p></div>
+    <div class="note">家长提示：抽到惩罚卡时，请和孩子一起读卡面下方的农谚或小知识，把「为什么这个天时会影响小麦」讲清楚，再继续走格。</div>
+  </div>
+  <div class="foot"><span>04 三类格子的执行方式</span><span class="pn">09</span></div>
+</section>
+
+<!-- ============ P10 节日格 ============ -->
+<section class="page">
+  <div class="eyebrow"><span>第四章 · 3/3</span><span class="tag">11 格 · ★合作</span></div>
+  <h2>节日格：全桌一起完成挑战</h2>
+  <div class="body">
+    <h3>4.7 执行方式</h3>
+    <ul>
+      <li>踩中标有 <span class="badge wood">★合作</span> 的节日格，<b>全桌玩家共同完成一次协作挑战</b>，由当前玩家朗读节日名与格上提示。</li>
+      <li>挑战成功：<b>全桌每人获得 2 枚粮币</b>；挑战失败：<b>本次无奖励</b>，不扣粮、不中断游戏。</li>
+      <li>这是全图唯一的合作入口，也是孩子把个人经验变成共同记忆的环节。</li>
+    </ul>
+    <h3>4.8 十一个节日，依次触发</h3>
+    <div class="card">
+      <p style="margin:0">春节 · 元宵 · 清明 · 端午 · 七夕 · 中元 · 中秋 · 重阳 · 冬至 · 腊八 · <b>除夕</b></p>
+    </div>
+    <h3>4.9 最后一格的特殊身份</h3>
+    <div class="card gold"><div class="lead">第 095 格「除夕」＝ 节日格 ＋ 年终结算格</div>
+      <p style="margin-top:2mm">走到除夕时，先按节日格完成最后一次全桌合作，再进入第六章的年终结算。所有玩家走完一圈后，不再开始新的回合。</p></div>
+    <div class="note">协作挑战建议由全桌共同约定具体形式（合读农谚、合力摆出节气词、共答一个节气小问题等），以 30 秒内可完成为宜，不引入额外道具或计分项。</div>
+  </div>
+  <div class="foot"><span>04 三类格子的执行方式</span><span class="pn">10</span></div>
+</section>
+
+<!-- ============ P11 卡牌与柔性补偿 ============ -->
+<section class="page">
+  <div class="eyebrow"><span>第五章</span><span class="tag">卡牌系统</span></div>
+  <h2>60 张卡与「可恢复的挫折」</h2>
+  <div class="body">
+    <h3>5.1 卡牌构成</h3>
+    <ul>
+      <li>共 <b>60 张</b> 16-bit 像素卷轴一体平卡：<b>奖励卡 30 张（001–030）</b>＋<b>惩罚卡 30 张（031–060）</b>。</li>
+      <li>奖励卡与惩罚卡分放于棋盘两侧牌区，<b>只在天时格抽卡时进入对局</b>。</li>
+      <li>游戏只有「粮食」一种资源，所有卡面效果都折算为粮食变动或一次可恢复的行动影响。</li>
+    </ul>
+    <h3>5.2 三张真实卡面读法</h3>
+    <table>
+      <tr><th>编号与卡名</th><th>卡面效果</th><th>怎么执行</th></tr>
+      <tr><td>001 风调雨顺</td><td>粮食 +2</td><td>从粮币区取 2 枚放入粮仓</td></tr>
+      <tr><td>009 麦收满仓</td><td>粮食 +3</td><td>从粮币区取 3 枚放入粮仓</td></tr>
+      <tr><td>031 倒春寒</td><td>本次少收 1 粮，粮仓不扣；补偿券 ×1</td><td>本次收成少算 1，粮仓原数不动，另收 1 张补偿券</td></tr>
+    </table>
+    <figure><img src="cards_strip.jpg" alt="001 风调雨顺、009 麦收满仓、031 倒春寒三张真实卡面"><figcaption>实物卡面：001 风调雨顺 / 009 麦收满仓 / 031 倒春寒</figcaption></figure>
+    <div class="note"><b>柔性挫折原则</b>：惩罚卡不倒扣粮仓，而以「本次少收」「歇一回合」「后退一格＋路上捡粮」「天地气运共担」加补偿券实现，孩子不会因一次坏天气被淘汰。补偿券是损失已被补偿的凭证，具体使用按卡面说明或全桌开局前约定。</div>
+  </div>
+  <div class="foot"><span>05 卡牌系统与柔性补偿</span><span class="pn">11</span></div>
+</section>
+
+<!-- ============ P12 年终结算 ============ -->
+<section class="page">
+  <div class="eyebrow"><span>第六章</span><span class="tag">胜负判定</span></div>
+  <h2>走到除夕，怎么算赢</h2>
+  <div class="body">
+    <h3>6.1 何时结束</h3>
+    <p>当所有玩家都沿棋盘走完一圈、抵达 <b>第 095 格「除夕」</b> 后，游戏进入年终结算，不再开始新的回合。抵达终点前不提前计胜负。</p>
+    <h3>6.2 胜负依据</h3>
+    <div class="card tint">
+      <div class="lead">个人粮仓里的粮食最多者获胜</div>
+      <p style="margin-top:2mm">结算只数各人持有的麦穗粮币数量，不另设第二种计分资源。若出现并列，<b>并列玩家共同获胜</b>，不设加赛。</p>
+    </div>
+    <h3>6.3 全桌共同收成怎么看</h3>
+    <p>「天地气运」共享条记录全桌在这一年里的共同经历：合作成功、共担天时与彼此照应，都留在这一条上。年终回看时，它和每个人的粮仓一起，讲完这一整年的故事。</p>
+    <div class="note">复盘建议：结算后请每位孩子说出「今年我记住的一句农谚」与「我帮过大家的一次合作」，把竞赛收束为一年的共同记忆。</div>
+    <figure><img src="detail_craft.jpg" alt="卡片与木作细节"><figcaption>麦穗浮雕粮币与木质棋子：粮币数量即个人年终结算依据</figcaption></figure>
+  </div>
+  <div class="foot"><span>06 年终结算与胜负判定</span><span class="pn">12</span></div>
+</section>
+
+<!-- ============ P13 简明示例 ============ -->
+<section class="page">
+  <div class="eyebrow"><span>第七章</span><span class="tag">简明示例</span></div>
+  <h2>三回合计账：跟着小农人走一遍</h2>
+  <div class="body">
+    <p>以玩家 A 为例，起始粮币 <b>3 枚</b>。下面三个回合分别演示三类格子的结算方式。</p>
+    <table>
+      <tr><th>回合</th><th>掷骰与落格</th><th>执行动作</th><th>结算后粮食</th></tr>
+      <tr><td>起点</td><td>立春出发</td><td>领取起始粮币</td><td><b>3 枚</b></td></tr>
+      <tr><td>第 1 回合</td><td>掷出 4 → 第 004 格<br>无星标 · 农事格</td><td>投 1 粮做农活，收 2 粮，读一句农谚</td><td>3 − 1 + 2 = <b>4 枚</b></td></tr>
+      <tr><td>第 2 回合</td><td>掷出 3 → <span class="badge">★抽卡</span> 天时格</td><td>抽到 031 倒春寒：本次少收 1 粮，粮仓不倒扣，得补偿券 ×1</td><td><b>4 枚</b> ＋ 补偿券 ×1</td></tr>
+      <tr><td>第 3 回合</td><td>掷出 2 → <span class="badge wood">★合作</span> 节日格</td><td>全桌完成协作挑战并成功</td><td>4 + 2 = <b>6 枚</b></td></tr>
+    </table>
+    <div class="card gold" style="margin-top:5mm">
+      <div class="lead">这三步说明了什么</div>
+      <ul style="margin-top:2mm">
+        <li>农事格是稳定的正收益：投 1 收 2，净 +1。</li>
+        <li>惩罚卡不会让粮仓倒退：粮币仍是 4，只是这次少收并得到补偿券。</li>
+        <li>节日合作让全桌一起获益：成功每人 +2，不只看个人输赢。</li>
+      </ul>
+    </div>
+    <div class="note">此后按顺时针换人，重复「掷骰 → 走格 → 看格结算 → 换人」，直到所有人都走到第 095 格「除夕」进行年终结算。上表只作示例，实际落格与抽卡由掷骰决定。</div>
+  </div>
+  <div class="foot"><span>07 简明示例：三回合计账</span><span class="pn">13</span></div>
+</section>
+
+<!-- ============ P14 注意事项 ============ -->
+<section class="page">
+  <div class="eyebrow"><span>第八章</span><span class="tag">注意事项</span></div>
+  <h2>注意事项与常见问题</h2>
+  <div class="body">
+    <h3>8.1 六条必须守住的规则边界</h3>
+    <ul>
+      <li><b>范围边界</b>：农事内容只围绕华北冬小麦，不扩展其他作物、其他地区或额外系统。</li>
+      <li><b>结构边界</b>：95 格＝72 农事＋12 天时＋11 节日，格号 001–095 连续，不自行增删。</li>
+      <li><b>入口边界</b>：只有天时格能抽卡，只有节日格能发起全桌合作，牌堆区不触发效果。</li>
+      <li><b>资源边界</b>：全局只有「粮食」一种资源，起始 3，农事投 1 收 2。</li>
+      <li><b>挫折边界</b>：惩罚卡不倒扣粮仓，失败不逐出游戏，保持可恢复。</li>
+      <li><b>约定边界</b>：资料未写明的细节，由全桌在开局前友好商定并一致执行，不在对局中临时改判。</li>
+    </ul>
+    <h3>8.2 常见问题</h3>
+    <table>
+      <tr><th>问题</th><th>回答</th></tr>
+      <tr><td>踩到牌堆区能抽卡吗？</td><td>不能。牌堆区只是存放卡牌的位置。</td></tr>
+      <tr><td>倒春寒会扣掉粮仓里的粮吗？</td><td>不会，只是本次少收 1 粮，另给补偿券 ×1。</td></tr>
+      <tr><td>节日合作失败要扣粮吗？</td><td>不扣，只是本次没有奖励。</td></tr>
+      <tr><td>并列第一怎么办？</td><td>并列玩家共同获胜，不设加赛。</td></tr>
+      <tr><td>孩子不识字怎么办？</td><td>由家长或同伴代读卡面与农谚，孩子负责掷骰、走格与收粮。</td></tr>
+    </table>
+    <div class="note">收纳提示：游戏结束后将奖励卡与惩罚卡分袋收回，粮币、棋子与骰子归入盒内对应卡槽；卡面为 70×100mm 圆角哑膜平卡，避免折角与受潮。</div>
+  </div>
+  <div class="foot"><span>08 注意事项与常见问题</span><span class="pn">14</span></div>
+</section>
+
+<!-- ============ P15 附录 A ============ -->
+<section class="page">
+  <div class="eyebrow"><span>附录 A</span><span class="tag">农事与物候速查</span></div>
+  <h2>二十四节气速查表</h2>
+  <div class="body">
+    <p>每节气占连续三格农事格，踩中任意一格触发同一件华北冬小麦农活；格内小字为该节气物候提示。</p>
+    <div class="grid2">
+      <table style="margin-top:3mm">
+        <tr><th>节气</th><th>物候提示</th></tr>
+        <tr><td>立春</td><td>东风解冻</td></tr><tr><td>雨水</td><td>獭祭鱼</td></tr>
+        <tr><td>惊蛰</td><td>桃始华</td></tr><tr><td>春分</td><td>玄鸟至</td></tr>
+        <tr><td>清明</td><td>桐始华</td></tr><tr><td>谷雨</td><td>萍始生</td></tr>
+        <tr><td>立夏</td><td>蝼蝈鸣</td></tr><tr><td>小满</td><td>苦菜秀</td></tr>
+        <tr><td>芒种</td><td>螳螂生</td></tr><tr><td>夏至</td><td>鹿角解</td></tr>
+        <tr><td>小暑</td><td>温风至</td></tr><tr><td>大暑</td><td>腐草为萤</td></tr>
+      </table>
+      <table style="margin-top:3mm">
+        <tr><th>节气</th><th>物候提示</th></tr>
+        <tr><td>立秋</td><td>凉风至</td></tr><tr><td>处暑</td><td>鹰乃祭鸟</td></tr>
+        <tr><td>白露</td><td>鸿雁来</td></tr>
+        <tr><td>秋分</td><td>雷始收声</td></tr>
+        <tr><td>寒露</td><td>鸿雁来宾</td></tr>
+        <tr><td>霜降</td><td>豺乃祭兽</td></tr>
+        <tr><td>立冬</td><td>水始冰</td></tr>
+        <tr><td>小雪</td><td>虹藏不见</td></tr>
+        <tr><td>大雪</td><td>鹖鴠不鸣</td></tr>
+        <tr><td>冬至</td><td>蚯蚓结</td></tr>
+        <tr><td>小寒</td><td>雁北乡</td></tr>
+        <tr><td>大寒</td><td>鸡始乳</td></tr>
+      </table>
+    </div>
+    <div class="note" style="margin-top:5mm">物候为通用自然现象提示，与华北冬小麦农事文字配合阅读；传统节日民俗按节日格顺序穿插在一年路径中。</div>
+  </div>
+  <div class="foot"><span>附录 A · 二十四节气速查</span><span class="pn">15</span></div>
+</section>
+
+<!-- ============ P16 封底 ============ -->
+<section class="page back">
+  <div class="gold">二十四节气农旅大冒险</div>
+  <h2>玩着懂农事<br>笑着学文化</h2>
+  <div style="width:22mm;height:1mm;background:#D9A441"></div>
+  <p>不靠说教，不靠屏幕。<br>让孩子在华北冬小麦的一年里，<br>亲手掷骰、投粮、收麦，<br>亲历节气与农事的因果。</p>
+  <img src="cover_openbox.jpg" alt="产品主视觉">
+  <p style="font-size:8.5pt;color:#F7E7C4;margin-top:auto">规则说明小册子 · 定稿口径 · 配套实体桌游使用</p>
+</section>
+</div>
+</body>
+</html>
